@@ -1,0 +1,352 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Jp}{\overline{J}^{\,2,+}}
+\newcommand{\Jm}{\overline{J}^{\,2,-}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\defeq}{:=}
+
+\title[A limiting profile for chip-firing]{A limiting profile for chip-firing\\ on the nonnegative integer lattice}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and data: \url{https://github.com/12fn/chipfire-scaling-limits}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Start $M$ chips at the origin of the directed lattice $\Z_{\ge0}^2$, where a vertex holding at least two chips may send one chip to each of its two
+out-neighbours. We show that the table of firing counts, rescaled parabolically, converges as $M\to\infty$ to a unique continuous profile $U$. The profile solves
+$2U_t=\fl{U_{zz}}$ in the sense of one-sided tests, so the rounding of the discrete rule survives in the limit. As consequences the number $N$ of rows
+reached and the number $T$ of firings satisfy $N/M^{2/3}\to H$ and $T/M^{5/3}\to B$ for positive constants $H$ and $B$. The order $M^{2/3}$ of $N$ was known, and the order
+$M^{5/3}$ of $T$ follows quickly from it. We also give bounds of these orders with explicit coefficients that hold for every $M\ge2$, and an explicit interval for $B$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Inagaki, Khovanova and Luo \cite{IKL} study the following game. The vertices are the points $(x,y)$ with nonnegative integer coordinates, and $(x,y)$ has the
+out-neighbours $(x+1,y)$ and $(x,y+1)$. A vertex holding at least two chips may \emph{fire}: it loses two chips and each out-neighbour gains one. We start with $M$ chips at the origin and
+play until no vertex can fire. (In \cite{IKL}, $M=2^n$.) The game stops, and the number of times each vertex fires does not depend on the order of play. Both facts are in \cite[Lemmas 2.2--2.3]{IKL} and are proved again below.
+
+Write $r=x+y$ for the \emph{row} and $d=y-x$ for the \emph{signed distance} from the diagonal. Let $u_r(d)$ be the number of times the vertex with these coordinates fires. Let $N=N(M)$ be the number of rows that
+ever hold a chip, including row $0$ and rows that are empty at the end, and let $T=T(M)=\sum_{r,d}u_r(d)$ be the number of firings. Put
+\[
+ L=M^{1/3},\qquad U_M(t,z)=L^{-2}u_r(d)\quad\text{at }(t,z)=(r/L^2,\,d/L),\qquad G(t,z)=\frac{1}{\sqrt{2\pi t}}\,e^{-z^2/(2t)}.
+\]
+The number $L$ need not be an integer.
+
+\begin{theorem}[Limiting profile]\label{thm:profile}
+There is exactly one continuous function $U$ on $(0,\infty)\times\R$ that satisfies
+\begin{equation}\label{barriers}
+ \max(0,\,G-t/2)\le U\le G,\qquad U(t,z)=0\ \text{ for }t\ge2,
+\end{equation}
+and passes the following tests at every point, for every integer $k$ and every $C^2$ function $\phi(t,z)$ defined near that point:
+\begin{align}
+ U-\phi\text{ has a local maximum and }\phi_{zz}<k+1\ &\Longrightarrow\ \phi_t\le k/2,\label{testup}\\
+ U-\phi\text{ has a local minimum and }\phi_{zz}>k\ &\Longrightarrow\ \phi_t\ge k/2.\label{testdown}
+\end{align}
+As $M\to\infty$, $U_M\to U$ uniformly over the grid points in any compact subset of $(0,\infty)\times\R$.
+\end{theorem}
+
+Where $U$ is smooth and $U_{zz}$ is not an integer, the tests say $2U_t=\fl{U_{zz}}$. Where $U_{zz}$ equals an integer $j$ they allow $j-1\le 2U_t\le j$.
+
+\begin{theorem}[Limits]\label{thm:limits}
+Let $H=\sup\{t>0:U(t,0)>0\}$ and $B=\frac12\int_0^2\!\int_\R U\,dz\,dt$. As $M\to\infty$ through all integers,
+\[
+ \frac{N(M)}{M^{2/3}}\to H,\qquad \frac{T(M)}{M^{5/3}}\to B .
+\]
+Moreover
+\begin{equation}\label{constants}
+ \Bigl(\frac2\pi\Bigr)^{1/3}\le H\le \frac{3}{(2\pi)^{1/3}},\qquad
+ \frac{3^{2/3}}{10}\le B\le\frac{5H-\frac35(15/2)^{2/3}}{8}.
+\end{equation}
+\end{theorem}
+
+In decimals, these bounds give $0.860<H<1.626$ and $0.208<B<0.729$.
+
+\begin{theorem}[Uniform bounds]\label{thm:bounds}
+For every $M\ge1$,
+\[
+ 2^{-1/3}M^{2/3}\le N\le(9/2)^{1/3}M^{2/3},\qquad T\le\tfrac34M^{5/3},
+\]
+and $T\ge\frac18M^{5/3}$ for every $M\ge2$.
+\end{theorem}
+
+\subsection*{Prior work and what is new}
+\cite{IKL} proves that the second moment of the final position, measured by signed distance, is $2T$ (Proposition 3.1), and bounds $N$ from above by a quantity of order $2^n/\sqrt n$ when
+$M=2^n$ (Proposition 6.5). It does not ask about growth rates. That question is ours, prompted by its tables. Our upper bound for $N$ in Theorem~\ref{thm:bounds} is close to its argument for Proposition 6.5, started from a different row.
+
+\emph{The order $M^{2/3}$ of $N$ is not new.} The public repository \cite{Sniper} proves it for the maximum depth of the unlabelled game, and inverting its two threshold estimates also gives the two bounds on
+$H$ in \eqref{constants}. Section 4 of the note cited there states that the exact constant remains open. The same order appears in a submission by Cameron-Lyons \cite{CL} for a problem that comes from a MathOverflow question on the same firing rule. The order $M^{5/3}$ of $T$ follows from the order of $N$ in a few lines, using \eqref{moments} below, and we do not claim
+it. According to an audit of prior work made for this paper, He \cite{He} covers the recurrence \eqref{rule} for any starting mass, the central shape of the rows and termination, that is, the first steps of Section~\ref{sec:rows}. We have not read \cite{He} ourselves. An earlier draft of ours \cite{BT} has, for $M=2^n$, an upper bound of the right order for $N$ and a lower bound short by a factor of order $n^{1/3}$, and leaves the convergence of $N/M^{2/3}$ open. Section~\ref{sec:rows} reuses its
+estimates, with proofs.
+
+We did not find the following elsewhere: the limiting profile and its uniqueness, the existence of the two limits, the interval for $B$, and the explicit coefficients in Theorem~\ref{thm:bounds}. The search was not
+complete. In particular the search for papers citing \cite{IKL} is incomplete, because the index OpenAlex refused the queries.
+
+The method is standard in outline: relaxed upper and lower limits, as in Barles and Souganidis \cite{BS}, and a comparison principle for viscosity solutions \cite{CIL}. Pegden and Smart \cite{PS} used viscosity solutions for the
+scaling limit of the abelian sandpile, and Lucas \cite{Lucas} found a parabolic scaling limit for aggregation with drift. Two points are particular to this problem. The exact integer solutions in Section~\ref{sec:tests}
+identify the limiting equation although the rounding is discontinuous. The strict gap between two curvatures in Section~\ref{sec:unique} makes the comparison work for a discontinuous right-hand side.
+
+\subsection*{Status} The proof is a paper proof, written with AI systems (see the end). Two AI referees, which are different models and worked separately, checked it in an earlier write-up and found no error. The first is the same model that produced the proof, in a separate session. This paper was rewritten from that text. A further AI session then read the paper itself and found no error, but it had seen the first referee's report. Nothing has been checked in a proof assistant, and no human expert has reviewed it.
+
+\section{Rows, height, and the walk}\label{sec:rows}
+Throughout, $u_r(d)$ is considered for \emph{all} integers $d\equiv r\pmod2$, with the value $0$ for $|d|>r$. Put $m=\fl{M/2}$.
+
+\begin{lemma}\label{rows}
+The game stops, the counts $u_r(d)$ do not depend on the order of play, and
+\begin{equation}\label{rule}
+ u_0(d)=m\one_{d=0},\qquad u_{r+1}(d)=\fl{\frac{u_r(d-1)+u_r(d+1)}2}.
+\end{equation}
+Each row is symmetric, and on $d\ge0$ it strictly decreases until it reaches $0$ and is $0$ from then on. With $c_j=u_{2j}(0)$ we have $u_{2j+1}(1)=c_{j+1}$, and $c_{j+1}\le c_j-1$ whenever $c_j>0$. For $M\ge2$, if $h$ is the
+least index with $c_h=0$, then
+\begin{equation}\label{height}
+ N=2h\qquad\text{and}\qquad N\le 2j+2c_j\quad(j\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u$ be \emph{defined} by \eqref{rule}. In any play, no vertex ever fires more than $u$ allows. This holds for the origin. A vertex in row $r+1$ receives one chip per firing of each parent, so by induction it receives
+at most $u_r(d-1)+u_r(d+1)$ chips, and each of its firings uses two.
+
+Symmetry is clear. We prove the decrease by induction on $r$. Row $0$ has the property. For a new site $d\ge1$, let $a,b,c$ be the old values at $d-1,d+1,d+3$. If $b>0$ then $a\ge b+1$ and $c\le b-1$, so $(a+b)-(b+c)\ge2$ and
+the new value at $d$ exceeds the one at $d+2$. If $b=0$ then $c=0$ and the new value at $d+2$ is $0$. For the new site $d=0$, both parents have the same value $b$, so the new value is $b$. If $b>0$ then the old value at $3$ is at most
+$b-1$, and the new value at $2$ is at most $\fl{(2b-1)/2}=b-1$. If $b=0$ the new value at $2$ is $0$.
+
+The last computation gives $c_{j+1}=u_{2j+1}(1)$. If $c_j>0$ then $u_{2j}(2)\le c_j-1$, so $c_{j+1}\le\fl{(2c_j-1)/2}=c_j-1$. If $c_j=0$ then row $2j$ and all later rows vanish. So $u$ has finite support, and since play never exceeds $u$,
+every play stops. When it has stopped each vertex keeps at most one chip, so by induction on rows each vertex has fired exactly as \eqref{rule} says.
+
+Let $M\ge2$, so $c_0=m\ge1$ and $h\ge1$. Row $2h-2$ fires, so row $2h-1$ receives chips. The largest value in row $2h-1$ is $u_{2h-1}(1)=c_h=0$, so nothing goes further. Hence $N=2h$. For $j<h$ the decrease gives $c_j\ge h-j$, and for $j\ge h$ the second claim is trivial.
+\end{proof}
+
+For $M=1$ we have $N=1$ and $T=0$.
+
+Let $p_r(d)=2^{-r}\binom{r}{(r+d)/2}$ for $d\equiv r\pmod2$, $|d|\le r$, and $0$ otherwise. This is the law of the simple random walk after $r$ steps. It satisfies the averaging rule in \eqref{rule} without the rounding. Rounding down loses $0$ or $\frac12$ at each step, so by induction
+\begin{equation}\label{walk}
+ m\,p_r(d)-\frac r2\le u_r(d)\le m\,p_r(d).
+\end{equation}
+
+Let $b_j=p_{2j}(0)$. Then
+\begin{equation}\label{binom}
+ b_j\le(3j+1)^{-1/2}\ (j\ge0),\qquad b_j\ge(4j)^{-1/2}\ (j\ge1).
+\end{equation}
+Indeed $b_0=1$, $b_1=\frac12$ and $b_{j+1}/b_j=(2j+1)/(2j+2)$. The induction steps are $4(j+1)^2(3j+1)-(2j+1)^2(3j+4)=j\ge0$ and $(2j+1)^2\ge4j(j+1)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounds} for $N$]
+The case $M=1$ is immediate. Let $M\ge2$ and $N=2h$. Since $u_{2h-1}(1)=0$ and $p_{2h-1}(1)=b_h$, \eqref{walk} gives $2m\,b_h\le N-1$. As $2m\ge M-1$ and $b_h\ge(2N)^{-1/2}$,
+\[
+ M\le1+(N-1)\sqrt{2N}\le N\sqrt{2N},
+\]
+that is, $M^2\le2N^3$. For the upper bound write $h=3k+s$ with $s\in\{0,1,2\}$. By \eqref{height}, \eqref{walk} and \eqref{binom}, $h-k\le c_k\le m\,b_k\le \frac M2(3k+1)^{-1/2}$. Hence
+\[
+ M^2\ge4(h-k)^2(3k+1)\ge\tfrac{16}9h^3=\tfrac29N^3,
+\]
+where the second inequality is $9(h-k)^2(3k+1)-4h^3=36k^2+9s(4-s)k+s^2(9-4s)\ge0$.
+\end{proof}
+
+\section{Packing the settled chips}\label{sec:packing}
+Let $(r_i,d_i)$, $1\le i\le M$, be the final positions of the chips. A firing in row $r$ at distance $d$ raises the sum of the row indices by $2$, and the sum of the squared distances by $(d-1)^2+(d+1)^2-2d^2=2$. Both sums start at $0$, so
+\begin{equation}\label{moments}
+ \sum_i r_i=\sum_i d_i^2=2T.
+\end{equation}
+For $M=2^n$ the second equality is \cite[Proposition 3.1]{IKL}.
+
+\begin{proposition}\label{packing}
+For every $M\ge1$,
+\begin{equation}\label{pack}
+ \frac{6T}M+\frac43\ge\frac35(3M)^{2/3},\qquad 5N-\frac{13}6-\frac{8T}M\ge\frac35\Bigl(\frac{15M}2\Bigr)^{2/3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $j_i=r_i$ for all $i$, or $j_i=N-1-r_i$ for all $i$. In both cases $j_i\ge0$. Spread the unit mass of chip $i$ uniformly over the rectangle $[j_i,j_i+1)\times[d_i-1,d_i+1)$ in the $(t,z)$ plane. A site holds at most one settled chip, and distances in the same row differ by at least $2$, so the rectangles are disjoint. The total density $\rho$ is therefore
+at most $\frac12$, and it lives on $t\ge0$.
+
+Let $a>0$ and take the cost $at+z^2$. The mass of density $\frac12$ on $\{t\ge0,\ at+z^2\le q\}$ is $\int_0^{q/a}\sqrt{q-at}\,dt=\frac{2q^{3/2}}{3a}$. It equals $M$ for $q=Q\defeq(3aM/2)^{2/3}$. Let $\rho^*$ be density $\frac12$ on the set where $t\ge0$ and the cost is at most $Q$. Then
+$(\rho-\rho^*)(at+z^2-Q)\ge0$ at every point with $t\ge0$, and $\rho$ and $\rho^*$ have the same mass, so the total cost of $\rho$ is at least that of $\rho^*$. The latter is $\int_0^Q q\,d\bigl(\frac{2q^{3/2}}{3a}\bigr)=\frac{2Q^{5/2}}{5a}=\frac35QM$.
+
+The mean cost over one rectangle is $a(j_i+\frac12)+d_i^2+\frac13$. By \eqref{moments}, averaging over the chips gives $\frac{2(a+1)T}M+\frac a2+\frac13$ for $j_i=r_i$ and $aN-\frac a2+\frac13-\frac{2(a-1)T}M$ for $j_i=N-1-r_i$. Take $a=2$ in the first case and $a=5$ in the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounds} for $T$]
+The first inequality in \eqref{pack} gives $T/M^{5/3}\ge\frac{3^{2/3}}{10}-\frac29M^{-2/3}$. For $M\ge6$ we have $M^{2/3}>3$, so this exceeds $\frac15-\frac2{27}=\frac{17}{135}>\frac18$. For $M=2,3,4,5$, \eqref{rule} gives $T=1,1,5,5$, and $512\,T^3\ge M^5$ in each case.
+
+For the upper bound, the second inequality in \eqref{pack} and the bound on $N$ give $8T/M^{5/3}\le5(9/2)^{1/3}-\frac35(15/2)^{2/3}$. Cubing shows $(9/2)^{1/3}<\frac{413}{250}$ and $(15/2)^{2/3}>\frac{19}5$, so the right side is less than $5.98<6$.
+\end{proof}
+
+\section{Relaxed limits}\label{sec:relaxed}
+For $(t,z)\in(0,\infty)\times\R$ define
+\[
+ V(t,z)=\lim_{\epsilon\downarrow0}\ \sup\,U_M(t',z'),\qquad W(t,z)=\lim_{\epsilon\downarrow0}\ \inf\,U_M(t',z'),
+\]
+where the supremum and infimum run over all $M>1/\epsilon$ and all grid points $(t',z')=(r/L^2,d/L)$ of $U_M$ within $\epsilon$ of $(t,z)$. Such points exist. Clearly $W\le V$, $V$ is upper semicontinuous, $W$ is lower semicontinuous, and both values are attained as limits along suitable sequences of
+grid points $(t_M,z_M)\to(t,z)$ with $M\to\infty$.
+
+\begin{lemma}\label{lem:barriers}
+Both $V$ and $W$ satisfy \eqref{barriers}.
+\end{lemma}
+\begin{proof}
+On a compact subset of $(0,\infty)\times\R$, $r$ is of order $L^2$ and $d=O(L)$. With $w=d/r$, Stirling's formula gives
+\[
+ p_r(d)=\sqrt{\frac{2}{\pi r(1-w^2)}}\,\Bigl(1+O\bigl(\tfrac1r\bigr)\Bigr)\exp\Bigl(-\tfrac r2\bigl[(1+w)\log(1+w)+(1-w)\log(1-w)\bigr]\Bigr),
+\]
+and the exponent is $-\frac{d^2}{2r}+O(rw^4)=-\frac{d^2}{2r}+O(\frac1r)$. Since $m/L^3\to\frac12$, it follows that $L^{-2}m\,p_r(d)=G(r/L^2,d/L)+o(1)$ uniformly. The factor $2$ from the parity of the grid cancels the $\frac12$. Now \eqref{walk} and $u\ge0$ give the first part of \eqref{barriers}. By Theorem~\ref{thm:bounds}, $u_r=0$ for $r\ge(9/2)^{1/3}L^2$, and $(9/2)^{1/3}<2$, so $V=W=0$ for $t\ge2$.
+\end{proof}
+
+\section{Exact solutions and the two tests}\label{sec:tests}
+\begin{proposition}\label{tests}
+$V$ passes test \eqref{testup}, and $W$ passes test \eqref{testdown}.
+\end{proposition}
+
+The rule in \eqref{rule} is monotone: if one row dominates another, then so does the next row. This holds for all integer values, including negative ones. We compare $u$ with exact solutions of the rule. For an integer $k$ and $d\equiv r\pmod2$ put
+\[
+ P_k(r,d)=\frac{k(d^2+r)}2,\qquad Q_k(r,d)=P_k(r,d)+\frac{d^2-d}2 .
+\]
+Both are integers. The average of $P_k(r-1,d-1)$ and $P_k(r-1,d+1)$ is $P_k(r,d)$. The same average for $Q_k$ is $Q_k(r,d)+\frac12$, and rounding down removes the $\frac12$. So both satisfy the update rule in \eqref{rule} exactly, with their own initial rows, and so do $P_k+Ad+C$ and $Q_k+Ad+C$ for integers $A$ and $C$.
+
+After scaling, $L^{-2}P_k$ and $L^{-2}Q_k$ have time slope $\frac k2$ and curvatures $k$ and $k+1$ respectively. More precisely, let
+\begin{equation}\label{quadratic}
+ D(t,z)=b+p(z-z_0)+\tfrac a2(z-z_0)^2+\tfrac k2(t-t_0),\qquad a\in\{k,k+1\}.
+\end{equation}
+Use $P_k$ if $a=k$ and $Q_k$ if $a=k+1$, and take for $A$ and $C$ the integers nearest to $L(p-az_0)$ and $L^2(b-pz_0+\frac a2z_0^2-\frac k2t_0)$. The resulting exact solution, divided by $L^2$, differs from $D$ at the grid points by at most $\frac{|z|}{L}+\frac1{2L^2}$, and so converges to $D$ uniformly on compact sets.
+
+\begin{proof}[Proof of Proposition~\ref{tests}]
+\emph{Upper test.} Suppose $V-\phi$ has a local maximum at $(t_0,z_0)$ and $\phi_{zz}<k+1$ there, but $\phi_t>k/2$. Adding a constant to $\phi$, we may assume $V=\phi$ at $(t_0,z_0)$, so $V\le\phi$ nearby. Take $D$ as in \eqref{quadratic} with $a=k+1$, $b=\phi(t_0,z_0)$ and $p=\phi_z(t_0,z_0)$. There are $c,\delta_1,\rho>0$ with $\delta_1<t_0$ such that
+\[
+ D-V\ge D-\phi\ge c\bigl((z-z_0)^2+t_0-t\bigr)\quad\text{on }\ [t_0-\delta_1,t_0]\times[z_0-\rho,z_0+\rho].
+\]
+Indeed, on $t=t_0$ the function $D-\phi$ has value and slope $0$ at $z_0$ and second derivative $k+1-\phi_{zz}$, which is bounded below by a positive constant near $z_0$. For $t<t_0$ integrate $\partial_t(D-\phi)=\frac k2-\phi_t$, which is bounded above by a negative constant, backwards from $t_0$. So $D-V\ge\mu\defeq c\min(\delta_1,\rho^2)$ on the bottom and the two sides of the rectangle.
+
+Choose grid points $(t_M,z_M)\to(t_0,z_0)$, for a sequence of $M\to\infty$, with $U_M(t_M,z_M)\to V(t_0,z_0)$. Let $w_M$ be the scaled exact solution for $D-\frac\mu3$. Consider the rows from the first grid time that is at least $t_0-\delta_1$ up to $t_M$. We claim that for large $M$, $U_M\le w_M$ holds
+\begin{itemize}
+\item on the first of these rows, at the sites with $|z-z_0|<\rho$, and
+\item on all of these rows, at the sites with $\rho\le|z-z_0|\le\rho+1/L$.
+\end{itemize}
+If not, there are violating points for infinitely many $M$, and a subsequence of them converges to a point of the bottom or of a side of the rectangle. (Although $t_M>t_0$ is possible, $t_M\to t_0$.) At that point $V\ge D-\frac\mu3$, by the definition of $V$ and the uniform convergence of $w_M$. This contradicts $D-V\ge\mu$.
+
+The parents of a site with $|z-z_0|<\rho$ lie at horizontal distance $1/L$ from it, so they are again such sites or belong to the strips. By monotonicity and induction over the rows, $U_M\le w_M$ at $(t_M,z_M)$. In the limit $V(t_0,z_0)\le b-\frac\mu3<b$, a contradiction.
+
+\emph{Lower test.} Suppose $W-\phi$ has a local minimum at $(t_0,z_0)$, with $W=\phi$ there, and $\phi_{zz}>k$ but $\phi_t<k/2$. Take $a=k$ in \eqref{quadratic}. Now $W-D\ge\phi-D\ge c((z-z_0)^2+t_0-t)$ on such a rectangle. Use the exact solutions for $D+\frac\mu3$ and a sequence that attains $W(t_0,z_0)$. The same argument with the inequalities reversed gives $W(t_0,z_0)\ge b+\frac\mu3$, a contradiction.
+\end{proof}
+
+\section{Uniqueness}\label{sec:unique}
+\begin{proposition}\label{comparison}
+Let $V$ be upper semicontinuous and $W$ lower semicontinuous on $(0,\infty)\times\R$. Suppose both satisfy \eqref{barriers}, $V$ passes \eqref{testup}, and $W$ passes \eqref{testdown}. Then $V\le W$.
+\end{proposition}
+
+We use second-order jets in the two variables $(t,z)$, as in \cite[Section 2]{CIL}. For an upper semicontinuous $f$, $(p,A)\in J^{2,+}f(X)$ means
+$f(X+\xi)\le f(X)+p\cdot\xi+\frac12\xi^{\mathsf T}\!A\xi+o(|\xi|^2)$, and $(p,A)\in\Jp f(X)$ means that $(p,A)$ is a limit of $(p_n,A_n)\in J^{2,+}f(X_n)$ with $X_n\to X$ and $f(X_n)\to f(X)$. For lower semicontinuous functions $J^{2,-}$ and $\Jm$ are defined with the inequality reversed.
+
+\begin{lemma}\label{jets}
+If $(p,A)\in\Jp V(X)$ and $A_{zz}<k+1$, then $p_t\le k/2$. If $(p,A)\in\Jm W(X)$ and $A_{zz}>k$, then $p_t\ge k/2$.
+\end{lemma}
+\begin{proof}
+First let $(p,A)\in J^{2,+}V(X)$. For $\gamma>0$ the function $\phi(X+\xi)=V(X)+p\cdot\xi+\frac12\xi^{\mathsf T}\!A\xi+\gamma|\xi|^2$ is at least $V$ near $X$, with equality at $X$. If $\gamma$ is small then $\phi_{zz}=A_{zz}+2\gamma<k+1$, and \eqref{testup} gives $p_t\le k/2$. In the general case the strict inequality $A_{zz}<k+1$ holds for the approximating jets from some index on, with the same $k$, and $p_t\le k/2$ passes to the limit. The second claim is proved in the same way, subtracting $\gamma|\xi|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{comparison}]
+Suppose $V-W=\eta>0$ at some point $X_*=(t_*,z_*)$. Then $t_*<2$. By \eqref{barriers}, $V-W\le t/2$, $V-W\le G$, and $V=W=0$ for $t\ge2$. Since $G(t,z)\to0$ as $|z|\to\infty$ uniformly for $t$ in a compact subset of $(0,\infty)$, we can choose $\tau$ small and then $R$ large so that $X_*$ is interior to $K=[\tau,3]\times[-R,R]$ and $V-W\le\eta/4$ on the boundary of $K$. Choose $\delta,\epsilon>0$ with $3\delta+\epsilon R^2<\eta/4$ and put
+\[
+ f(t,z)=V(t,z)+\epsilon z^2-\delta t .
+\]
+Then $f-W>\frac34\eta$ at $X_*$ and $f-W<\frac12\eta$ on the boundary of $K$.
+
+For $\alpha>0$ let $(X_\alpha,Y_\alpha)$ maximize $f(X)-W(Y)-\frac\alpha2|X-Y|^2$ over $K\times K$. The maximum is more than $\frac34\eta$, as the choice $X=Y=X_*$ shows. Since $f$ and $-W$ are bounded above on $K$, $|X_\alpha-Y_\alpha|\to0$ as $\alpha\to\infty$. By semicontinuity $f-W\ge\frac34\eta$ at every cluster point of $X_\alpha$, so no cluster point is on the boundary of $K$. Fix $\alpha$ so large that $X_\alpha$ and $Y_\alpha$ are both interior, and write $X,Y$ for them.
+
+Apply \cite[Theorem 3.2]{CIL} to the functions $f$ and $-W$ and the smooth function $\frac\alpha2|X-Y|^2$. With $p=\alpha(X-Y)$ it gives symmetric matrices $A$ and $A'$ with
+\[
+ (p,A)\in\Jp f(X),\qquad (p,A')\in\Jm W(Y),\qquad
+ \begin{pmatrix}A&0\\0&-A'\end{pmatrix}\le S+\lambda S^2,\quad S=\alpha\begin{pmatrix}I&-I\\-I&I\end{pmatrix},
+\]
+for a chosen $\lambda>0$. Since $S$ vanishes on vectors $(\xi,\xi)$, we get $A\le A'$, and in particular $A_{zz}\le A'_{zz}$. Removing the smooth terms from $f$ shows that $\Jp V(X)$ contains a jet with time derivative $p_t+\delta$ and curvature
+\[
+ a\defeq A_{zz}-2\epsilon<A'_{zz}.
+\]
+Let $k=\fl a$. Then $a<k+1$ and $A'_{zz}>a\ge k$. Lemma~\ref{jets} gives $p_t+\delta\le\frac k2$ from $V$ and $p_t\ge\frac k2$ from $W$, which is impossible.
+\end{proof}
+
+The strict inequality $a<A'_{zz}$ matters. If both curvatures could equal the same integer $j$, the two tests would only give $2(p_t+\delta)\le j$ and $2p_t\ge j-1$, which is no contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Take the relaxed limits $V$ and $W$. By Lemma~\ref{lem:barriers} and Propositions~\ref{tests} and~\ref{comparison}, $V\le W$. Hence $V=W$, and this common function $U$ is continuous and has the stated properties. If $U'$ is another such function, Proposition~\ref{comparison} applied to $(U,U')$ and to $(U',U)$ gives $U=U'$.
+If the convergence were not uniform on some compact set, there would be $\kappa>0$ and grid points $X_M$ in that set, for a sequence of $M\to\infty$, with $|U_M(X_M)-U(X_M)|\ge\kappa$. A subsequence of $X_M$ converges to some $X$, and every limit point of $U_M(X_M)$ lies between $W(X)$ and $V(X)$, which are both $U(X)$. Since $U$ is continuous, this is a contradiction.
+\end{proof}
+
+\section{The two limits}\label{sec:limits}
+\begin{proof}[Proof of Theorem~\ref{thm:limits}]
+\emph{Height.} By \eqref{barriers}, $U(t,0)>0$ whenever $G(t,0)>t/2$, that is, for $t^3<2/\pi$. So $H\ge(2/\pi)^{1/3}$, and $H\le2$. Fix $t>0$ and let $j=\fl{tL^2/2}$. By Theorem~\ref{thm:profile}, $c_j/L^2\to U(t,0)$. If $U(t,0)>0$, then row $2j$ fires for large $M$, so $\liminf N/L^2\ge t$. Taking such $t$ arbitrarily close to $H$ gives $\liminf N/L^2\ge H$. In the other direction, \eqref{height} gives
+\begin{equation}\label{limsup}
+ \limsup_{M\to\infty}\frac N{L^2}\le t+2U(t,0)\qquad(t>0).
+\end{equation}
+For $t>H$ the right side is $t$. Let $t\downarrow H$. This proves $N/L^2\to H$. It also controls the late rows in which only a few firings happen, which the profile alone cannot see. The upper bound on $H$ in \eqref{constants} is \eqref{limsup} with $U\le G$ at $t=(2\pi)^{-1/3}$, where $G(t,0)=t$.
+
+\emph{Firings.} By \eqref{barriers} the integral $\int_0^2\!\int_\R U\,dz\,dt$ is at most $\int_0^2\!\int_\R G\,dz\,dt=2$. We have
+\[
+ \frac T{L^5}=\frac12\sum_{r,d}\frac1{L^2}\cdot\frac2L\;U_M\Bigl(\frac r{L^2},\frac dL\Bigr),
+\]
+where $d$ runs over steps of $2$, and terms with $r\ge2L^2$ vanish. Let $0<\tau<2$ and $R>0$. The part of the sum in $[\tau,2]\times[-R,R]$ is a Riemann sum. By Theorem~\ref{thm:profile} it converges to $\frac12\iint U$ over that rectangle. The remaining parts are uniformly small. By \eqref{walk}, $\sum_du_r(d)\le m\le L^3/2$, so the rows with $r<\tau L^2$ contribute at most $\frac12(\tau+L^{-2})$ to $T/L^5$. The walk has $\sum_dd^2p_r(d)=r$, so by Chebyshev's inequality the terms with $|d|>RL$ contribute at most
+\[
+ \frac1{L^5}\sum_{0\le r\le2L^2}\frac{L^3}2\cdot\frac r{R^2L^2}\le\frac{1+L^{-2}}{R^2}.
+\]
+The corresponding parts of $\iint U$ are small because $U\le G$. Letting $\tau\downarrow0$ and $R\to\infty$ gives $T/L^5\to B$.
+
+Dividing both parts of \eqref{pack} by $M^{2/3}$ and letting $M\to\infty$ gives $6B\ge\frac35\cdot3^{2/3}$ and $5H-8B\ge\frac35(15/2)^{2/3}$, which are the bounds on $B$.
+\end{proof}
+
+\section{Numerical data}\label{sec:data}
+Nothing in this section is used in the proofs. Table~\ref{tab:data} suggests $H\approx1.393$ and $B\approx0.352$. We have no proved error bound for these decimals.
+
+\begin{table}[ht]
+\small\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$ & $N$ & $T$ & $N/M^{2/3}$ & $T/M^{5/3}$\\
+\midrule
+$2^{15}$ & 1\,430 & 11\,929\,798 & 1.39648 & 0.35554\\
+$2^{24}$ & 91\,354 & 388\,104\,315\,427 & 1.39395 & 0.35298\\
+$2^{33}$ & 5\,843\,546 & 12\,694\,095\,456\,284\,379 & 1.39321 & 0.35233\\
+$2^{36}$ & 23\,373\,826 & 406\,179\,442\,062\,781\,927 & 1.39319 & 0.35230\\
+$2^{39}$ & 93\,493\,354 & 12\,996\,948\,199\,622\,792\,808 & 1.39316 & 0.35228\\
+$2^{40}$ & 148\,409\,256 & 41\,260\,962\,411\,337\,456\,538 & 1.39314 & 0.35227\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact counts. Ratios are rounded to five decimals.}\label{tab:data}
+\end{table}
+
+\begin{itemize}
+\item The counts from our program and from the separately written programs of the two referees agree wherever they overlap. The second referee's program tested the bounds in Theorem~\ref{thm:bounds} for every $M\le10^6$. For $M\le600$ the counts were compared with literal play in random order, and for $M\le10$ with every order of play.
+\item The second referee also solved $2U_t=\fl{U_{zz}}$ on a grid without any chips, smoothing the jump from above and from below. This gives $H$ between about $1.389$ and $1.396$ (the upper value uses \eqref{limsup}, since the last positive time of the upper scheme is only about $1.51$) and $B$ between about $0.350$ and $0.354$, in agreement with the table. It is not a rigorous computation.
+\end{itemize}
+
+\section{Open questions}
+\begin{itemize}
+\item Do $H$ and $B$ have closed forms? Narrow rigorous intervals would already be of interest.
+\item How fast do $N/M^{2/3}$ and $T/M^{5/3}$ converge?
+\item Does the length of the longest row, divided by $M^{1/3}$, converge? We prove nothing about the width of the support.
+\item What is the shape of the regions where the curvature of $U$ stays at an integer?
+\end{itemize}
+
+\subsection*{Use of AI} The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author, who takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{BS} G. Barles, P. E. Souganidis, \emph{Convergence of approximation schemes for fully nonlinear second order equations}, Asymptotic Anal. \textbf{4} (1991), 271--283.
+\bibitem{CL} Cameron-Lyons, submission of 17 December 2026 for problem mo-375252 (\emph{2D quadrant sandpile: emergent highway structure}), Left to Solve, issue 244920, \url{https://lefttosolve.com/p/mo-375252}.
+\bibitem{CIL} M. G. Crandall, H. Ishii, P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential equations}, Bull. Amer. Math. Soc. (N.S.) \textbf{27} (1992), 1--67.
+\bibitem{Sniper} FlareZ123, \emph{sniper}, public repository, \url{https://github.com/FlareZ123/sniper}, file \path{problems/labeled-lattice-chip-reachability/im-results/population-and-certificate-agent26.md}, section 4 (Agent 26, 4 December 2026).
+\bibitem{He} Zixuan He, \emph{Two consecutive retreats force the terminal triangle in directed chip firing}, 19 December 2026, public repository \url{https://github.com/eli3360593302-hue/published-preprints}, \path{papers/wrs-p010303/v1.0}.
+\bibitem{IKL} R. Inagaki, T. Khovanova, A. Luo, \emph{Chip-firing on the lattice of nonnegative integer points}, arXiv:2601.09125v2, 2026.
+\bibitem{Lucas} C. Lucas, \emph{The limiting shape for drifted internal diffusion limited aggregation is a true heat ball}, Probab. Theory Related Fields \textbf{159} (2014), 197--235, doi:10.1007/s00440-013-0505-0.
+\bibitem{BT} F. Norris, \emph{The bottom triangle of the intermediate firing configuration on $\mathbb N^2$}, draft with extension, 2026, \url{https://github.com/12fn/chipfire-bottom-triangle}.
+\bibitem{PS} W. Pegden, C. K. Smart, \emph{Convergence of the Abelian sandpile}, Duke Math. J. \textbf{162} (2013), 627--642.
+\end{thebibliography}
+\end{document}
