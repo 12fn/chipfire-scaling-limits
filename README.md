@@ -69,7 +69,7 @@ Our earlier repository [chipfire-bottom-triangle](https://github.com/12fn/chipfi
 
 ## Use of AI
 
-The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris, who takes responsibility for the content.
+The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris.
 
 ## Cite
 
